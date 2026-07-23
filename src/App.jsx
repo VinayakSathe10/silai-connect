@@ -15,6 +15,7 @@ import TrackOrderPage from "./pages/TrackOrderPage";
 import NotificationsPage from "./pages/NotificationsPage";
 import HelpSupportPage from "./pages/HelpSupportPage";
 import TailorPage from "./pages/TailorPage";
+import TrendingDesignsPage from "./pages/TrendingDesignsPage"; // ✅ IMPORT NEW PAGE
 
 export default function App() {
   const [loading, setLoading] = useState(true);
@@ -33,19 +34,27 @@ export default function App() {
 
   return (
     <Routes>
+      {/* Auth Routes */}
       <Route path="/" element={<LandingPage />} />
       <Route path="/join" element={<JoinPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+
+      {/* Main Dashboard Routes */}
       <Route path="/dashboard" element={<CustomerDashboard />} />
+      
+      {/* Design Routes */}
       <Route path="/ai-designer" element={<AIDesignerPage />} />
       <Route path="/browse" element={<BrowseDesignsPage />} />
+      <Route path="/trending-designs" element={<TrendingDesignsPage />} /> {/* ✅ NEW ROUTE */}
+      <Route path="/tailors" element={<TailorPage />} />
+      
+      {/* User Routes */}
       <Route path="/orders" element={<MyOrdersPage />} />
       <Route path="/profile" element={<ProfilePage />} />
       <Route path="/track" element={<TrackOrderPage />} />
       <Route path="/notifications" element={<NotificationsPage />} />
       <Route path="/help" element={<HelpSupportPage />} />
-      <Route path="/tailors" element={<TailorPage />} />
     </Routes>
   );
 }
