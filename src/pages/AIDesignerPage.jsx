@@ -1,154 +1,167 @@
 import { useState } from "react";
-import Layout from "../components/Layout";
-import { HiPaperAirplane, HiUpload } from "react-icons/hi";
+import { useNavigate } from "react-router-dom";
+import { HiArrowLeft } from "react-icons/hi";
 
-const SUGGESTIONS = [
-  "Simple blouse for daily wear",
-  "Bridal blouse with heavy work",
-  "Modern office wear blouse",
-  "Party wear with backless design",
-];
+import AIAssistantChat from "../components/ai/AIAssistantChat";
+import AIUploadSection from "../components/ai/AIUploadSection";
+import AIRecommendations from "../components/ai/AIRecommendations";
+import AIPreferencesSidebar from "../components/ai/AIPreferencesSidebar";
+import AITrendingThisWeek from "../components/ai/AITrendingThisWeek";
 
-const TRENDING = [
-  { emoji: "🌸", name: "Puff Sleeve Design", sub: "Popular choice" },
-  { emoji: "✨", name: "Backless Pattern",   sub: "Popular choice" },
-  { emoji: "💎", name: "Pearl Work Blouse",  sub: "Popular choice" },
-];
+const AIDesignerPage = () => {
+  const navigate = useNavigate();
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedSleeve, setSelectedSleeve] = useState("Any");
+  const [selectedNeck, setSelectedNeck] = useState("Any");
+  const [selectedOccasion, setSelectedOccasion] = useState("Any");
+  const [selectedStyle, setSelectedStyle] = useState("Traditional");
+  const [recommendations, setRecommendations] = useState([]);
+  const [showRecommendations, setShowRecommendations] = useState(false);
 
-export default function AIDesignerPage() {
-  const [messages, setMessages] = useState([
-    { from: "ai", text: "Hello! I'm your AI design assistant. I can help you create the perfect blouse design. Describe what you're looking for, or upload a photo of your fabric for personalized recommendations!" },
-  ]);
-  const [input, setInput] = useState("");
-  const [sleeve, setSleeve] = useState("Any");
-  const [neck, setNeck]   = useState("Any");
-  const [occasion, setOccasion] = useState("Any");
-  const [styles, setStyles] = useState({ Traditional: false, Modern: false, Fusion: false });
+  const trendingDesigns = [
+    {
+      id: 1,
+      title: "Puff Sleeve Design",
+      badge: "Popular choice",
+      image: "https://images.unsplash.com/photo-1583744946564-b52d01e7f922?w=400&h=300&fit=crop",
+    },
+    {
+      id: 2,
+      title: "Backless Pattern",
+      badge: "Popular choice",
+      image: "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=400&h=300&fit=crop",
+    },
+  ];
 
-  const send = (text) => {
-    if (!text.trim()) return;
-    setMessages((m) => [...m, { from: "user", text }, { from: "ai", text: "Great choice! Let me find the best designs matching your description. Give me a moment... 🎨" }]);
-    setInput("");
+  const handleGenerate = () => {
+    // Simulate AI generation
+    const generatedDesigns = [
+      {
+        id: 1,
+        title: "Elegant Boat Neck",
+        description: "Boat neck with 3/4 sleeves",
+        occasion: "Formal Events",
+        price: "₹950",
+        rating: 4.8,
+        reviews: 45,
+        image: "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=400&h=300&fit=crop",
+      },
+      {
+        id: 2,
+        title: "Traditional Round Neck",
+        description: "Round neck with short sleeves",
+        occasion: "Daily Wear",
+        price: "₹750",
+        rating: 4.6,
+        reviews: 38,
+        image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=400&h=300&fit=crop",
+      },
+      {
+        id: 3,
+        title: "Modern Square Neck",
+        description: "Square neck with puff sleeves",
+        occasion: "Parties",
+        price: "₹1,100",
+        rating: 4.9,
+        reviews: 52,
+        image: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=400&h=300&fit=crop",
+      },
+    ];
+    setRecommendations(generatedDesigns);
+    setShowRecommendations(true);
+  };
+
+  const handleUpload = () => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.onchange = (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        alert(`File selected: ${file.name}`);
+      }
+    };
+    input.click();
+  };
+
+  const handleApplyFilters = () => {
+    console.log("Applying filters:", {
+      sleeve: selectedSleeve,
+      neck: selectedNeck,
+      occasion: selectedOccasion,
+      style: selectedStyle,
+    });
   };
 
   return (
-    <Layout>
-      <div className="flex flex-col lg:flex-row h-full min-h-screen">
-        {/* Chat */}
-        <div className="flex-1 flex flex-col p-4 sm:p-6">
-          {/* Messages */}
-          <div className="flex-1 space-y-4 mb-4 overflow-y-auto">
-            {messages.map((m, i) => (
-              <div key={i} className={`flex gap-3 ${m.from === "user" ? "justify-end" : ""}`}>
-                {m.from === "ai" && (
-                  <div className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-[14px]" style={{ background: "linear-gradient(135deg,#7C5CFC,#A855F7)" }}>🤖</div>
-                )}
-                <div className={`max-w-[80%] px-4 py-3 rounded-2xl text-[13.5px] leading-relaxed ${m.from === "ai" ? "bg-white text-[#374151] border border-[#F0E8F8]" : "text-white"}`}
-                  style={m.from === "user" ? { background: "linear-gradient(135deg,#7C5CFC,#A855F7)" } : {}}>
-                  {m.from === "ai" && <p className="text-[10px] font-bold text-[#7C5CFC] mb-1">AI Assistant</p>}
-                  {m.text}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Suggestions */}
-          <div className="mb-3">
-            <p className="text-[11px] text-[#9CA3AF] mb-2">Try these:</p>
-            <div className="flex flex-wrap gap-2">
-              {SUGGESTIONS.map((s) => (
-                <button key={s} onClick={() => send(s)}
-                  className="text-[11.5px] px-3 py-1.5 rounded-full border border-[#E4E4E7] hover:border-[#7C5CFC] hover:text-[#7C5CFC] transition bg-white">
-                  {s}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Input */}
-          <div className="flex items-center gap-2 bg-white rounded-2xl border border-[#E4E4E7] px-4 py-3 focus-within:border-[#7C5CFC] transition">
-            <HiUpload size={16} className="text-[#9CA3AF] shrink-0" />
-            <input
-              value={input} onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && send(input)}
-              placeholder="Describe your dream design..."
-              className="flex-1 text-[14px] outline-none text-[#374151] placeholder-[#9CA3AF]"
-            />
-            <button onClick={() => send(input)} className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 hover:opacity-90 transition"
-              style={{ background: "linear-gradient(135deg,#7C5CFC,#A855F7)" }}>
-              <HiPaperAirplane size={14} className="text-white rotate-90" />
+    <div className="min-h-screen bg-[#FAF6FB]">
+      {/* ===== HEADER ===== */}
+      <div className="sticky top-0 z-40 bg-[#FAF6FB] shadow-sm">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-4">
+          <div className="flex items-center gap-4">
+            <button
+              onClick={() => navigate("/dashboard")}
+              className="p-2 hover:bg-gray-100 rounded-full transition"
+            >
+              <HiArrowLeft size={24} />
             </button>
-          </div>
-        </div>
 
-        {/* Right Panel */}
-        <div className="w-full lg:w-[280px] xl:w-[300px] p-4 sm:p-6 space-y-5 border-t lg:border-t-0 lg:border-l border-[#F0E8F8]">
-          {/* Upload Fabric */}
-          <div>
-            <p className="text-[13.5px] font-bold text-[#1A1A1A] mb-3 flex items-center gap-2">🖼️ Upload Your Fabric</p>
-            <div className="border-2 border-dashed border-[#D1C4FE] rounded-2xl p-6 flex flex-col items-center gap-2 cursor-pointer hover:bg-purple-50 transition">
-              <HiUpload size={24} className="text-[#9CA3AF]" />
-              <p className="text-[12.5px] font-medium text-[#6B7280]">Click to upload fabric</p>
-              <p className="text-[10.5px] text-[#9CA3AF]">PNG, JPG up to 10MB</p>
-            </div>
-          </div>
-
-          {/* Design Preferences */}
-          <div>
-            <p className="text-[13.5px] font-bold text-[#1A1A1A] mb-3">Design Preferences</p>
-            <div className="space-y-3">
-              {[["Sleeve Type", sleeve, setSleeve, ["Any","Sleeveless","Short Sleeve","3/4 Sleeve","Full Sleeve","Puff Sleeve"]],
-                ["Neck Design",  neck,   setNeck,   ["Any","Round Neck","Boat Neck","Square Neck","V Neck","Halter Neck"]],
-                ["Occasion",  occasion, setOccasion, ["Any","Daily Wear","Office Wear","Party Wear","Bridal","Festive"]]
-              ].map(([label, val, setter, opts]) => (
-                <div key={label}>
-                  <p className="text-[11.5px] font-semibold text-[#374151] mb-1.5">{label}</p>
-                  <div className="relative">
-                    <select value={val} onChange={(e) => setter(e.target.value)}
-                      className="w-full appearance-none border border-[#E4E4E7] rounded-xl px-3 py-2 text-[13px] outline-none focus:border-[#7C5CFC] bg-white text-[#374151] pr-8">
-                      {opts.map((o) => <option key={o}>{o}</option>)}
-                    </select>
-                    <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9CA3AF] text-[10px] pointer-events-none">▼</span>
-                  </div>
-                </div>
-              ))}
-
-              <div>
-                <p className="text-[11.5px] font-semibold text-[#374151] mb-1.5">Style</p>
-                <div className="flex gap-3">
-                  {Object.keys(styles).map((s) => (
-                    <label key={s} className="flex items-center gap-1.5 cursor-pointer text-[12px] text-[#374151]">
-                      <input type="checkbox" checked={styles[s]} onChange={() => setStyles((p) => ({ ...p, [s]: !p[s] }))} className="accent-[#7C5CFC]" />
-                      {s}
-                    </label>
-                  ))}
-                </div>
-              </div>
-
-              <button className="w-full py-2.5 rounded-full text-white text-[13px] font-semibold hover:opacity-90 transition"
-                style={{ background: "linear-gradient(135deg,#7C5CFC,#A855F7)" }}>
-                Apply Filters
-              </button>
-            </div>
-          </div>
-
-          {/* Trending */}
-          <div>
-            <p className="text-[13.5px] font-bold text-[#1A1A1A] mb-3">Trending This Week</p>
-            <div className="space-y-3">
-              {TRENDING.map((t) => (
-                <div key={t.name} className="flex items-center gap-3 cursor-pointer hover:bg-purple-50 p-2 rounded-xl transition">
-                  <div className="w-9 h-9 rounded-xl flex items-center justify-center text-[18px] shrink-0" style={{ background: "#EDE9FE" }}>{t.emoji}</div>
-                  <div>
-                    <p className="text-[12.5px] font-semibold text-[#1A1A1A]">{t.name}</p>
-                    <p className="text-[11px] text-[#9CA3AF]">{t.sub}</p>
-                  </div>
-                </div>
-              ))}
+            <div>
+              <h1 className="text-2xl sm:text-3xl font-bold text-[#222]">
+                AI Design Assistant
+              </h1>
+              <p className="text-sm text-[#7C3AED] font-medium">
+                Powered by SilaiConnect AI
+              </p>
             </div>
           </div>
         </div>
       </div>
-    </Layout>
+
+      {/* ===== MAIN CONTENT ===== */}
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-6">
+        <div className="flex flex-col lg:flex-row gap-6">
+          {/* ===== LEFT COLUMN - Chat & Recommendations ===== */}
+          <div className="flex-1 min-w-0">
+            {/* AI Assistant Chat */}
+            <AIAssistantChat
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onGenerate={handleGenerate}
+              className="mb-6"
+            />
+
+            {/* AI Recommendations */}
+            {showRecommendations && recommendations.length > 0 && (
+              <AIRecommendations recommendations={recommendations} />
+            )}
+          </div>
+
+          {/* ===== RIGHT SIDEBAR ===== */}
+          <div className="lg:w-80 flex-shrink-0 space-y-6">
+            {/* Upload Section - Top of Sidebar */}
+            <AIUploadSection onUpload={handleUpload} />
+
+            {/* Design Preferences */}
+            <AIPreferencesSidebar
+              sleeveType={selectedSleeve}
+              setSleeveType={setSelectedSleeve}
+              neckDesign={selectedNeck}
+              setNeckDesign={setSelectedNeck}
+              occasion={selectedOccasion}
+              setOccasion={setSelectedOccasion}
+              style={selectedStyle}
+              setStyle={setSelectedStyle}
+              onApplyFilters={handleApplyFilters}
+            />
+
+            {/* Trending This Week */}
+            <AITrendingThisWeek trendingDesigns={trendingDesigns} />
+          </div>
+        </div>
+      </div>
+    </div>
   );
-}
+};
+
+export default AIDesignerPage;

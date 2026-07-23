@@ -15,7 +15,7 @@ import TrackOrderPage from "./pages/TrackOrderPage";
 import NotificationsPage from "./pages/NotificationsPage";
 import HelpSupportPage from "./pages/HelpSupportPage";
 import TailorPage from "./pages/TailorPage";
-import TrendingDesignsPage from "./pages/TrendingDesignsPage"; // ✅ IMPORT NEW PAGE
+import TrendingDesignsPage from "./pages/TrendingDesignsPage";
 
 export default function App() {
   const [loading, setLoading] = useState(true);
@@ -46,7 +46,7 @@ export default function App() {
       {/* Design Routes */}
       <Route path="/ai-designer" element={<AIDesignerPage />} />
       <Route path="/browse" element={<BrowseDesignsPage />} />
-      <Route path="/trending-designs" element={<TrendingDesignsPage />} /> {/* ✅ NEW ROUTE */}
+      <Route path="/trending-designs" element={<TrendingDesignsPage />} />
       <Route path="/tailors" element={<TailorPage />} />
       
       {/* User Routes */}
