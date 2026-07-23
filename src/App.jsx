@@ -14,7 +14,7 @@ import ProfilePage from "./pages/ProfilePage";
 import TrackOrderPage from "./pages/TrackOrderPage";
 import NotificationsPage from "./pages/NotificationsPage";
 import HelpSupportPage from "./pages/HelpSupportPage";
-
+import TailorPage from "./pages/TailorPage";
 
 export default function App() {
   const [loading, setLoading] = useState(true);
@@ -45,6 +45,7 @@ export default function App() {
       <Route path="/track" element={<TrackOrderPage />} />
       <Route path="/notifications" element={<NotificationsPage />} />
       <Route path="/help" element={<HelpSupportPage />} />
+      <Route path="/tailors" element={<TailorPage />} />
     </Routes>
   );
 }

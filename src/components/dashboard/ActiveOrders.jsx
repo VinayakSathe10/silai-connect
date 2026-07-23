@@ -1,5 +1,5 @@
 import { ORDERS } from "../../data/dashboardData";
-import SectionHeader from "./SectionHeader";
+import SectionHeader from "../common/SectionHeader";
 
 export default function ActiveOrders() {
   return (

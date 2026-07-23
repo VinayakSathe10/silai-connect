@@ -1,5 +1,5 @@
 import { DESIGNS } from "../../data/dashboardData";
-import SectionHeader from "./SectionHeader";
+import SectionHeader from "../common/SectionHeader";
 
 export default function TrendingDesigns() {
   return (
