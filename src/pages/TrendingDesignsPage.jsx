@@ -425,6 +425,7 @@ const TrendingDesignsPage = () => {
         <div className="flex gap-8">
           {/* Sidebar Filters - Desktop */}
           <FilterSidebar filters={filters} setFilters={setFilters} />
+          
 
           {/* Main Content Area */}
           <div className="flex-1 min-w-0">

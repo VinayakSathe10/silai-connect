@@ -121,6 +121,7 @@ const AIDesignerPage = () => {
       {/* ===== MAIN CONTENT ===== */}
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-6">
         <div className="flex flex-col lg:flex-row gap-6">
+      
           {/* ===== LEFT COLUMN - Chat & Recommendations ===== */}
           <div className="flex-1 min-w-0">
             {/* AI Assistant Chat */}

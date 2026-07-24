@@ -313,9 +313,9 @@ const DesignDetailPage = () => {
           </div>
 
           {/* Right Column */}
-          <div className="lg:w-96 flex-shrink-0 relative">
+          <div className="lg:w-96 flex-shrink-0">
             {/* Sticky Section */}
-            <div className="sticky top-24 space-y-4">
+            <div className="sticky top-24">
               <OrderSummary 
                 price={design.price || 0} 
                 porterFee={49} 
@@ -326,11 +326,9 @@ const DesignDetailPage = () => {
               />
             </div>
 
-            {/* What's Included - Overlapping from the right */}
-            <div className="relative mt-2 lg:-mt-6 lg:ml-[-24px] lg:mr-[-24px]">
-              <div className="shadow-lg">
-                <DesignInfo includes={design.includes || []} />
-              </div>
+            {/* What's Included - With margin to touch bottom */}
+            <div className="mt-6">
+              <DesignInfo includes={design.includes || []} />
             </div>
 
             {/* Availability Note */}

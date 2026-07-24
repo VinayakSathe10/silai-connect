@@ -71,7 +71,7 @@ export default function BrowseDesignsPage() {
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-full flex items-center justify-center text-[16px]" style={{ background: "#EDE9FE" }}>🤖</div>
               <div>
-                <p className="text-[12px] font-bold text-[#7C5CFC]">Not sure what to pick?</p>
+                <p className="text-[12px] font-bold text-[#7C5CFC]">Not sure what to pick?  sakshi sathe</p>
                 <p className="text-[11.5px] text-[#6B7280]">Let our AI Design Assistant recommend the perfect style</p>
               </div>
             </div>
