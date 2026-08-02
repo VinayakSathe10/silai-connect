@@ -1,5 +1,5 @@
 import Navbar from "../components/Navbar";
-import RoleCard from "../components/RoleCard";
+import RoleCard from "./RoleCard";
 import { HiUser, HiScissors, HiTruck } from "react-icons/hi";
 
 const roles = [

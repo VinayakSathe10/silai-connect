@@ -31,12 +31,46 @@ import {
   ];
   
   export const STATS = [
-    { label: "Active Orders", value: "2", sub: "In progress", icon: "📦", vColor: "#7C5CFC", bg: "#F5F3FF" },
-    { label: "Completed", value: "12", sub: "All time", icon: "✅", vColor: "#10B981", bg: "#ECFDF5" },
-    { label: "Saved Designs", value: "8", sub: "In wishlist", icon: "❤️", vColor: "#EC4899", bg: "#FDF2F8" },
-    { label: "Wallet", value: "₹500", sub: "Available", icon: "💰", vColor: "#F59E0B", bg: "#FFFBEB" },
+    {
+      label: "Active Orders",
+      value: "2",
+      sub: "In progress",
+      icon: "🔄",
+      vColor: "#7C3AED",
+      navigateTo: "/orders",
+      tab: "Active",
+      active: true
+    },
+    {
+      label: "Completed",
+      value: "12",
+      sub: "All time",
+      icon: "✅",
+      vColor: "#10B981",
+      navigateTo: "/orders",
+      tab: "Completed",
+      active: false
+    },
+    {
+      label: "Saved Designs",
+      value: "8",
+      sub: "In wishlist",
+      icon: "❤️",
+      vColor: "#EF4444",
+      navigateTo: "/trending-designs",
+      active: false
+    },
+    {
+      label: "Wallet",
+      value: "₹500",
+      sub: "Available",
+      icon: "💳",
+      vColor: "#F59E0B",
+      navigateTo: "/profile",  // Points to Profile page
+      active: false
+    }
   ];
-  
+
   export const QUICK = [
     { label: "AI Design\nAssistant", emoji: "✨", bg: "#EDE9FE", c: "#7C5CFC" },
     { label: "Browse\nCatalog", emoji: "🗂️", bg: "#ECFDF5", c: "#10B981" },

@@ -17,6 +17,7 @@ import HelpSupportPage from "./pages/HelpSupportPage";
 import TailorPage from "./pages/TailorPage";
 import TrendingDesignsPage from "./pages/TrendingDesignsPage";
 import DesignDetailPage from "./pages/DesignDetailPage";
+import ReorderPage from "./pages/ReorderPage";
 
 export default function App() {
   const [loading, setLoading] = useState(true);
@@ -57,6 +58,7 @@ export default function App() {
       <Route path="/track" element={<TrackOrderPage />} />
       <Route path="/notifications" element={<NotificationsPage />} />
       <Route path="/help" element={<HelpSupportPage />} />
+      <Route path="/reorder" element={<ReorderPage />} />
     </Routes>
   );
 }
